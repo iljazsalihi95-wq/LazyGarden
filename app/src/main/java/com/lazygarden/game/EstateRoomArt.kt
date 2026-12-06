@@ -42,4 +42,8 @@ object EstateRoomArt {
   if(done>0){p.color=Color.argb((done*150).toInt(),255,238,169);c.drawCircle(r.right-r.width()*.08f,r.top+r.height()*.09f,r.width()*(.003f+.001f*sin(time/900f)),p)}
   p.shader=null;p.colorFilter=null;p.alpha=255;p.style=Paint.Style.FILL
  }
+
+ /** Shared walkable plane: feet and shadows always belong below the wall seam. */
+ fun floorY(r:RectF,depth:Float)=r.top+r.height()*SceneGround.depth(depth)
+
 }
