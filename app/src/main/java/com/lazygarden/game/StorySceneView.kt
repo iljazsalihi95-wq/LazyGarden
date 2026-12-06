@@ -66,8 +66,8 @@ class StorySceneView(
         val room=if(chapter>=7)RectF(0f,0f,w,h) else null
         if(room!=null)EstateRoomArt.draw(context,c,p,room,chapter,1f,1f,ms)
         val positions=listOf(.32f to .78f,.70f to .79f,.12f to .88f,.88f to .88f)
-        for((i,id)in cast.withIndex()){
-            val target=CharacterAnimation.Position(w*positions[i].first,room?.let{EstateRoomArt.floorY(it,if(i<2).45f else .85f)} ?: (h*positions[i].second))
+        for((i,id)in cast.withIndex().sortedBy{SceneGround.storyDepth(it.index)}){
+            val target=CharacterAnimation.Position(w*positions[i].first,room?.let{EstateRoomArt.floorY(it,SceneGround.storyDepth(i))} ?: (h*positions[i].second))
             val from=CharacterAnimation.Position(if(i%2==0)-w*.20f else w*1.20f,target.y)
             val progress=StoryBlocking.progress(ms)
             val route=windowRoom?.let{WindowWorkshop.position(it,i,progress,false)}
