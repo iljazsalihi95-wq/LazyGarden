@@ -40,6 +40,23 @@ object EstateRoomArt {
    SpriteArt.draw(c,p,props,4,3,9,RectF(r.left+r.width()*.02f,r.bottom-r.height()*.21f,r.left+r.width()*.18f,r.bottom))
   }
   if(done>0){p.color=Color.argb((done*150).toInt(),255,238,169);c.drawCircle(r.right-r.width()*.08f,r.top+r.height()*.09f,r.width()*(.003f+.001f*sin(time/900f)),p)}
+  drawFloor(c,p,r)
   p.shader=null;p.colorFilter=null;p.alpha=255;p.style=Paint.Style.FILL
+ }
+
+ /** Shared walkable plane: feet and shadows always belong below the wall seam. */
+ fun floorY(r:RectF,depth:Float)=r.top+r.height()*(.76f+.20f*depth.coerceIn(0f,1f))
+ private fun drawFloor(c:Canvas,p:Paint,r:RectF){
+  val horizon=r.top+r.height()*.72f
+  val floor=RectF(r.left,horizon,r.right,r.bottom)
+  p.shader=LinearGradient(0f,horizon,0f,r.bottom,intArrayOf(0xff65503a.toInt(),0xffb59566.toInt(),0xff947249.toInt()),null,Shader.TileMode.CLAMP)
+  c.drawRect(floor,p);p.shader=null
+  val clip=c.save();c.clipRect(floor)
+  p.style=Paint.Style.STROKE;p.strokeWidth=(r.width()*.002f).coerceAtLeast(1f);p.color=0x66513b27
+  for(i in -6..10){val x=r.left+r.width()*i/4f;c.drawLine(r.centerX()+(x-r.centerX())*.18f,horizon,x,r.bottom,p)}
+  for(t in floatArrayOf(.08f,.22f,.43f,.69f,1f)){val y=horizon+floor.height()*t;c.drawLine(r.left,y,r.right,y,p)}
+  p.style=Paint.Style.FILL
+  p.shader=LinearGradient(0f,horizon,0f,horizon+floor.height()*.20f,intArrayOf(0x88302319.toInt(),0x00302319),null,Shader.TileMode.CLAMP)
+  c.drawRect(floor,p);p.shader=null;c.restoreToCount(clip)
  }
 }

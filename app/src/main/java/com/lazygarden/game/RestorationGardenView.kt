@@ -213,7 +213,7 @@ open class RestorationGardenView(context:Context,private val task:Int,initialEla
    val actorId=SceneCast.canonical(if(id==1)RestorationJobs.worker(task,step.key).id else listOf("lazi","lazi","meli","rona","cufi")[id])
    val actor=SceneCast.actor(actorId)
    val arrive=CharacterAnimation.ease(arrival);val offsets=floatArrayOf(-.57f,.57f,-.84f,.84f,0f);val tx=if(task==6)width*floatArrayOf(.16f,.40f,.60f,.84f)[id] else (if(id==1)target.right+width*.025f else target.centerX()+offsets[id]*target.width()).coerceIn(width*.13f,width*.87f)
-   val ground=if(task==6)sceneHeight*.88f else target.bottom+sceneHeight*(if(id==1).035f else if(id==0).10f else .19f)
+   val ground=if(task>=7)EstateRoomArt.floorY(EstateRoomArt.bounds(d),if(id<2).45f else .85f) else if(task==6)sceneHeight*.88f else target.bottom+sceneHeight*(if(id==1).035f else if(id==0).10f else .19f)
    val changedAt=if(id==1)RestorationJobs.arrivalAt(plan,plan.index(ms)) else 0L
    val crewProgress=if(id==1&&changedAt>0L)WorkApproach.progress(ms-changedAt) else arrival
    val scaffold=if(task==6&&id==1)plan.progress(ms,"SCAFFOLD")*(1-plan.progress(ms,"REVEAL")) else 0f

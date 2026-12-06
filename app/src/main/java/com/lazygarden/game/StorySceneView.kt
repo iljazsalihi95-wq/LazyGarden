@@ -62,12 +62,13 @@ class StorySceneView(
         } else {
             backdrop.draw(c,dst);WorldRestorationArt.draw(context,c,dst,save.tasks,ms/12000f)
             if(save.tasks>0)WorldRestorationArt.water(c,p,dst,ms.toFloat())
-            if(chapter>=7)EstateRoomArt.draw(context,c,p,EstateRoomArt.bounds(dst),chapter,1f,1f,ms)
         }
+        val room=if(chapter>=7)RectF(0f,0f,w,h) else null
+        if(room!=null)EstateRoomArt.draw(context,c,p,room,chapter,1f,1f,ms)
         val positions=listOf(.32f to .78f,.70f to .79f,.12f to .88f,.88f to .88f)
         for((i,id)in cast.withIndex()){
-            val target=CharacterAnimation.Position(w*positions[i].first,h*positions[i].second)
-            val from=CharacterAnimation.Position(if(i%2==0)-w*.20f else w*1.20f,target.y+h*.09f)
+            val target=CharacterAnimation.Position(w*positions[i].first,room?.let{EstateRoomArt.floorY(it,if(i<2).45f else .85f)} ?: (h*positions[i].second))
+            val from=CharacterAnimation.Position(if(i%2==0)-w*.20f else w*1.20f,target.y)
             val progress=StoryBlocking.progress(ms)
             val route=windowRoom?.let{WindowWorkshop.position(it,i,progress,false)}
                 ?: CharacterAnimation.sampleRoute(from,target,progress,w*.50f)
